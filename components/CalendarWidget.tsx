@@ -93,8 +93,8 @@ const CalendarWidget = () => {
       </div>
 
       {/* Horizontal Scroll Container for Mobile / Grid for Desktop */}
-      <div className="overflow-x-auto pb-4 -mx-4 px-4 md:mx-0 md:px-0">
-        <div className="flex md:grid md:grid-cols-7 gap-3 min-w-[800px] md:min-w-0">
+      <div className="overflow-x-auto pb-4 -mx-4 px-4 md:mx-0 md:px-0 snap-x snap-mandatory md:snap-none">
+        <div className="flex md:grid md:grid-cols-7 gap-3">
           {weekDays.map((date, idx) => {
             const { dayTasks, dayMasters, dayNotes } = getDayEvents(date);
             const isToday = idx === 0; // First item is always today
@@ -103,7 +103,7 @@ const CalendarWidget = () => {
               <div 
                 key={idx}
                 className={`
-                  flex-1 min-w-[130px] md:min-w-0
+                  w-[85vw] max-w-[320px] shrink-0 snap-start md:w-auto md:max-w-none md:min-w-0
                   flex flex-col
                   bg-surface border rounded-xl p-3 min-h-[180px] transition-colors
                   ${isToday ? 'border-primary shadow-lg shadow-blue-500/10 bg-slate-800' : 'border-slate-700/50 hover:border-slate-600'}

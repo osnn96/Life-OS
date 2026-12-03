@@ -482,7 +482,7 @@ const MasterTracker = () => {
             </div>
 
             {/* Actions */}
-            <div className="flex flex-col gap-2 justify-start border-l border-slate-700 pl-4">
+            <div className="flex flex-row flex-wrap md:flex-col gap-2 justify-start border-t md:border-t-0 md:border-l border-slate-700 pt-4 md:pt-0 md:pl-4 [&>button]:flex-1 md:[&>button]:flex-none">
               <button onClick={() => { setEditingApp(app); setIsModalOpen(true); }} className="p-2 bg-slate-800 hover:bg-slate-700 rounded text-slate-200">
                 Edit
               </button>
@@ -539,7 +539,7 @@ const MasterTracker = () => {
                   )}
                 </div>
 
-                <div className="flex flex-col gap-2 justify-start border-l border-slate-700 pl-4">
+                <div className="flex flex-row flex-wrap md:flex-col gap-2 justify-start border-t md:border-t-0 md:border-l border-slate-700 pt-4 md:pt-0 md:pl-4 [&>button]:flex-1 md:[&>button]:flex-none">
                   <button onClick={() => { setEditingApp(app); setIsModalOpen(true); }} className="p-2 bg-slate-800 hover:bg-slate-700 rounded text-slate-200 text-xs">
                     Edit
                   </button>
@@ -590,7 +590,7 @@ const MasterTracker = () => {
                   )}
                 </div>
 
-                <div className="flex flex-col gap-2 justify-start border-l border-slate-700 pl-4">
+                <div className="flex flex-row flex-wrap md:flex-col gap-2 justify-start border-t md:border-t-0 md:border-l border-slate-700 pt-4 md:pt-0 md:pl-4 [&>button]:flex-1 md:[&>button]:flex-none">
                   <button onClick={() => { setEditingApp(app); setIsModalOpen(true); }} className="p-2 bg-slate-800 hover:bg-slate-700 rounded text-slate-200 text-xs">
                     Edit
                   </button>
@@ -803,7 +803,7 @@ const MasterTracker = () => {
 
                   <button
                     onClick={() => deleteDocument(doc.id)}
-                    className="opacity-0 group-hover:opacity-100 p-1 text-red-400 hover:bg-red-500/20 rounded transition-opacity"
+                    className="opacity-100 sm:opacity-0 sm:group-hover:opacity-100 p-1 text-red-400 hover:bg-red-500/20 rounded transition-opacity"
                   >
                     <Trash2 size={16} />
                   </button>

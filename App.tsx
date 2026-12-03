@@ -214,20 +214,18 @@ const App = () => {
       </aside>
 
       {/* Mobile Header */}
-      <div className="md:hidden fixed top-0 w-full bg-slate-900/90 backdrop-blur-md border-b border-slate-800 p-4 z-20 flex justify-between items-center">
-        <div className="flex items-center gap-2">
-           <div className="w-6 h-6 bg-gradient-to-tr from-blue-500 to-purple-500 rounded"></div>
-           <span className="font-bold text-white">LifeOS</span>
-        </div>
-        <div className="flex items-center gap-2">
-          <button 
-            onClick={handleLogout}
-            className="p-2 text-slate-400 hover:text-white transition-colors"
-            title="Logout"
+      <div className="md:hidden fixed top-0 w-full bg-slate-900/90 backdrop-blur-md border-b border-slate-800 pt-[env(safe-area-inset-top)] z-20">
+        <div className="h-16 px-4 flex justify-between items-center">
+          <div className="flex items-center gap-2">
+             <div className="w-6 h-6 bg-gradient-to-tr from-blue-500 to-purple-500 rounded"></div>
+             <span className="font-bold text-white">LifeOS</span>
+          </div>
+          <button
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            className="p-2 -mr-2 text-slate-300 hover:text-white transition-colors rounded-lg"
+            aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={mobileMenuOpen}
           >
-            <LogOut size={20} />
-          </button>
-          <button onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
             {mobileMenuOpen ? <X /> : <Menu />}
           </button>
         </div>
@@ -235,20 +233,35 @@ const App = () => {
 
       {/* Mobile Menu Overlay */}
       {mobileMenuOpen && (
-        <div className="md:hidden fixed inset-0 bg-slate-900 z-10 pt-20 px-4 space-y-2 animate-in slide-in-from-top-10">
-          <NavItem view="DASHBOARD" label="Dashboard" icon={LayoutDashboard} />
-          <NavItem view="TASKS" label="Tasks" icon={CheckSquare} />
-          <NavItem view="FULL_TASKS" label="Full-Task" icon={ListTodo} />
-          <NavItem view="JOBS" label="Job Applications" icon={Briefcase} />
-          <NavItem view="MASTERS" label="Master's Apps" icon={GraduationCap} />
-          <NavItem view="ERASMUS" label="Erasmus" icon={Plane} />
-          <NavItem view="LINKS" label="Useful Links" icon={LinkIcon} />
-          <NavItem view="NOTES" label="Notes" icon={StickyNote} />
+        <div className="md:hidden fixed inset-0 bg-slate-900 z-10 pt-[calc(4rem+env(safe-area-inset-top))] px-4 flex flex-col animate-in slide-in-from-top-10">
+          <nav className="space-y-2 flex-1 overflow-y-auto py-2">
+            <NavItem view="DASHBOARD" label="Dashboard" icon={LayoutDashboard} />
+            <NavItem view="TASKS" label="Tasks" icon={CheckSquare} />
+            <NavItem view="FULL_TASKS" label="Full-Task" icon={ListTodo} />
+            <NavItem view="JOBS" label="Job Applications" icon={Briefcase} />
+            <NavItem view="MASTERS" label="Master's Apps" icon={GraduationCap} />
+            <NavItem view="ERASMUS" label="Erasmus" icon={Plane} />
+            <NavItem view="LINKS" label="Useful Links" icon={LinkIcon} />
+            <NavItem view="NOTES" label="Notes" icon={StickyNote} />
+          </nav>
+          <div className="border-t border-slate-800 pt-4 pb-[calc(1rem+env(safe-area-inset-bottom))]">
+            <button
+              onClick={handleLogout}
+              className="w-full flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-white hover:bg-slate-800 rounded-lg transition-colors"
+            >
+              <LogOut size={20} />
+              <span>Logout</span>
+            </button>
+            <div className="text-xs text-slate-600 px-4 mt-2 truncate">
+              {currentUser?.displayName || currentUser?.email}
+            </div>
+            <div className="text-xs text-slate-600 px-4 py-2">v1.1.0 Multi-User</div>
+          </div>
         </div>
       )}
 
       {/* Main Content */}
-      <main className="flex-1 md:ml-64 mt-16 md:mt-0 min-h-screen bg-background">
+      <main className="flex-1 md:ml-64 mt-[calc(4rem+env(safe-area-inset-top))] md:mt-0 min-h-[100dvh] pb-[env(safe-area-inset-bottom)] bg-background">
         {currentView === 'DASHBOARD' && <DashboardHome setView={setCurrentView} />}
         {currentView === 'TASKS' && <TaskManager />}
         {currentView === 'FULL_TASKS' && <FullTaskManager />}

@@ -751,8 +751,8 @@ export default function FullTaskManager() {
       <div className="relative mb-8 pb-6 border-b border-slate-800">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
-            <div className="flex items-center gap-3 mb-2">
-              <span className="text-3xl">📓</span>
+            <div className="flex items-center gap-3 mb-2 min-w-0">
+              <span className="text-2xl sm:text-3xl shrink-0">📓</span>
               <input
                 type="text"
                 value={page?.title || 'Full-Task'}
@@ -761,7 +761,7 @@ export default function FullTaskManager() {
                   setPage({ ...page, title: e.target.value });
                   savePage(page.sections, e.target.value);
                 }}
-                className="text-3xl md:text-4xl font-extrabold text-white bg-transparent border-none outline-none focus:ring-1 focus:ring-blue-500/50 rounded px-1 transition-all"
+                className="flex-1 min-w-0 text-2xl sm:text-3xl md:text-4xl font-extrabold text-white bg-transparent border-none outline-none focus:ring-1 focus:ring-blue-500/50 rounded px-1 transition-all"
                 placeholder="Full-Task Title..."
               />
             </div>
@@ -771,7 +771,7 @@ export default function FullTaskManager() {
           </div>
 
           {/* Sync status & Mode Switch */}
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <div className="flex items-center gap-1.5 text-xs text-slate-400 bg-slate-900 border border-slate-800 px-3 py-1.5 rounded-lg min-w-[90px] justify-center">
               <span className={`w-2 h-2 rounded-full ${saving ? 'bg-amber-400 animate-pulse' : 'bg-emerald-400'}`} />
               <span>{saving ? 'Saving...' : 'Synced'}</span>
@@ -808,7 +808,7 @@ export default function FullTaskManager() {
       {/* Markdown / Bulk Mode View */}
       {markdownMode ? (
         <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl animate-in fade-in">
-          <div className="flex justify-between items-center mb-4">
+          <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 mb-4">
             <div>
               <h3 className="text-lg font-bold text-white flex items-center gap-2">
                 <Code2 size={18} className="text-blue-400" /> Raw Markdown & Bulk Task Editor
@@ -817,7 +817,7 @@ export default function FullTaskManager() {
                 Use <code className="text-blue-400">## Heading</code> for sections and <code className="text-blue-400">- [ ] Task</code> for checklist items.
               </p>
             </div>
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <button
                 onClick={() => {
                   navigator.clipboard.writeText(markdownText);
@@ -862,9 +862,9 @@ export default function FullTaskManager() {
               />
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               {/* Filter tabs */}
-              <div className="flex bg-slate-900 border border-slate-800 rounded-lg p-1 text-xs">
+              <div className="flex bg-slate-900 border border-slate-800 rounded-lg p-1 text-xs shrink-0">
                 <button
                   onClick={() => setFilterMode('all')}
                   className={`px-3 py-1 rounded-md font-medium transition ${filterMode === 'all' ? 'bg-slate-800 text-white shadow-sm' : 'text-slate-400 hover:text-slate-200'}`}
@@ -887,10 +887,10 @@ export default function FullTaskManager() {
 
               <button
                 onClick={addSection}
-                className="flex items-center gap-1.5 bg-blue-600 hover:bg-blue-500 text-white text-xs font-medium px-3.5 py-2 rounded-lg shadow-sm transition"
+                className="flex items-center gap-1.5 bg-blue-600 hover:bg-blue-500 text-white text-xs font-medium px-3.5 py-2 rounded-lg shadow-sm transition shrink-0"
               >
                 <FolderPlus size={15} />
-                <span>New Heading</span>
+                <span className="hidden sm:inline">New Heading</span>
               </button>
             </div>
           </div>
@@ -1069,8 +1069,8 @@ export default function FullTaskManager() {
                               )}
                             </div>
 
-                            {/* Action Buttons (visible on hover) */}
-                            <div className="opacity-0 group-hover:opacity-100 flex items-center gap-1 transition-opacity">
+                            {/* Action Buttons (always visible on touch, hover on desktop) */}
+                            <div className="flex items-center gap-1 transition-opacity opacity-100 sm:opacity-0 sm:group-hover:opacity-100">
                               {/* Edit & Recurrence Settings */}
                               <button
                                 onClick={() => openEditModal(section.id, section.title, item)}
@@ -1124,7 +1124,7 @@ export default function FullTaskManager() {
       {/* Task Details & Recurrence Settings Modal */}
       {modalTask && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 animate-in fade-in">
-          <div className="bg-slate-900 border border-slate-800 rounded-2xl max-w-lg w-full p-6 shadow-2xl overflow-y-auto max-h-[90vh]">
+          <div className="bg-slate-900 border border-slate-800 rounded-2xl max-w-lg w-full p-4 sm:p-6 shadow-2xl overflow-y-auto max-h-[90dvh]">
             <div className="flex items-center justify-between pb-3 mb-4 border-b border-slate-800">
               <div className="flex items-center gap-2 text-white font-bold text-lg">
                 <Calendar size={20} className="text-blue-400" />

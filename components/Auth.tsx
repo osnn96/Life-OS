@@ -42,7 +42,7 @@ export default function Auth() {
         </div>
 
         {/* Auth Card */}
-        <div className="bg-slate-800 rounded-2xl shadow-2xl p-8 border border-slate-700">
+        <div className="bg-slate-800 rounded-2xl shadow-2xl p-6 sm:p-8 border border-slate-700">
           {/* Tabs */}
           <div className="flex gap-2 mb-6 bg-slate-900 p-1 rounded-lg">
             <button

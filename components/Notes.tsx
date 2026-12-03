@@ -143,14 +143,14 @@ const Notes = () => {
                       <div className="flex gap-1 shrink-0">
                         <button
                           onClick={() => { setEditingNote(note); setIsModalOpen(true); }}
-                          className="text-slate-400 hover:text-white p-1 rounded opacity-0 group-hover:opacity-100 transition-opacity"
+                          className="text-slate-400 hover:text-white p-1 rounded opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity"
                           title="Edit"
                         >
                           <Edit2 size={14} />
                         </button>
                         <button
                           onClick={() => deleteNote(note.id)}
-                          className="text-red-400 hover:text-red-300 p-1 rounded opacity-0 group-hover:opacity-100 transition-opacity"
+                          className="text-red-400 hover:text-red-300 p-1 rounded opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity"
                           title="Delete"
                         >
                           <Trash2 size={14} />

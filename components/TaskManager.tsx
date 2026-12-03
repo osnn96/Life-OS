@@ -373,36 +373,36 @@ const TaskManager = () => {
       />
 
       {/* Filter Tabs */}
-      <div className="flex p-1 bg-slate-900 rounded-lg mb-6 w-full max-w-3xl border border-slate-800">
+      <div className="flex p-1 bg-slate-900 rounded-lg mb-6 w-full max-w-3xl border border-slate-800 overflow-x-auto">
         <button 
           onClick={() => setView('DAILY')}
-          className={`flex-1 flex items-center justify-center gap-2 py-2 text-sm font-medium rounded-md transition-all ${view === 'DAILY' ? 'bg-surface text-white shadow-sm' : 'text-slate-500 hover:text-slate-300'}`}
+          className={`flex-1 min-w-[72px] flex items-center justify-center gap-1.5 sm:gap-2 px-2 py-2 text-xs sm:text-sm font-medium rounded-md transition-all ${view === 'DAILY' ? 'bg-surface text-white shadow-sm' : 'text-slate-500 hover:text-slate-300'}`}
         >
-          <Calendar size={14} /> Today
+          <Calendar size={14} className="shrink-0" /> <span className="truncate">Today</span>
         </button>
         <button 
           onClick={() => setView('UPCOMING')}
-          className={`flex-1 flex items-center justify-center gap-2 py-2 text-sm font-medium rounded-md transition-all ${view === 'UPCOMING' ? 'bg-surface text-white shadow-sm' : 'text-slate-500 hover:text-slate-300'}`}
+          className={`flex-1 min-w-[72px] flex items-center justify-center gap-1.5 sm:gap-2 px-2 py-2 text-xs sm:text-sm font-medium rounded-md transition-all ${view === 'UPCOMING' ? 'bg-surface text-white shadow-sm' : 'text-slate-500 hover:text-slate-300'}`}
         >
-          <FileText size={14} /> Upcoming
+          <FileText size={14} className="shrink-0" /> <span className="truncate">Upcoming</span>
         </button>
         <button 
           onClick={() => setView('BACKLOG')}
-          className={`flex-1 flex items-center justify-center gap-2 py-2 text-sm font-medium rounded-md transition-all ${view === 'BACKLOG' ? 'bg-surface text-white shadow-sm' : 'text-slate-500 hover:text-slate-300'}`}
+          className={`flex-1 min-w-[72px] flex items-center justify-center gap-1.5 sm:gap-2 px-2 py-2 text-xs sm:text-sm font-medium rounded-md transition-all ${view === 'BACKLOG' ? 'bg-surface text-white shadow-sm' : 'text-slate-500 hover:text-slate-300'}`}
         >
-          <Archive size={14} /> Backlog
+          <Archive size={14} className="shrink-0" /> <span className="truncate">Backlog</span>
         </button>
         <button 
           onClick={() => setView('DONE')}
-          className={`flex-1 flex items-center justify-center gap-2 py-2 text-sm font-medium rounded-md transition-all ${view === 'DONE' ? 'bg-surface text-white shadow-sm' : 'text-slate-500 hover:text-slate-300'}`}
+          className={`flex-1 min-w-[72px] flex items-center justify-center gap-1.5 sm:gap-2 px-2 py-2 text-xs sm:text-sm font-medium rounded-md transition-all ${view === 'DONE' ? 'bg-surface text-white shadow-sm' : 'text-slate-500 hover:text-slate-300'}`}
         >
-          <CheckSquare size={14} /> Done
+          <CheckSquare size={14} className="shrink-0" /> <span className="truncate">Done</span>
         </button>
         <button 
           onClick={() => setView('ALL')}
-          className={`flex-1 flex items-center justify-center gap-2 py-2 text-sm font-medium rounded-md transition-all ${view === 'ALL' ? 'bg-surface text-white shadow-sm' : 'text-slate-500 hover:text-slate-300'}`}
+          className={`flex-1 min-w-[72px] flex items-center justify-center gap-1.5 sm:gap-2 px-2 py-2 text-xs sm:text-sm font-medium rounded-md transition-all ${view === 'ALL' ? 'bg-surface text-white shadow-sm' : 'text-slate-500 hover:text-slate-300'}`}
         >
-          <Layers size={14} /> All
+          <Layers size={14} className="shrink-0" /> <span className="truncate">All</span>
         </button>
       </div>
 

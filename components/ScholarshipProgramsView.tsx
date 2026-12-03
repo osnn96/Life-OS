@@ -446,7 +446,7 @@ const ScholarshipProgramsView: React.FC = () => {
       {/* Add/Edit Modal */}
       {(isAddModalOpen || isEditModalOpen) && (
         <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-          <div className="bg-gray-900 border border-white/20 rounded-xl p-6 max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+          <div className="bg-gray-900 border border-white/20 rounded-xl p-6 max-w-2xl w-full max-h-[90dvh] overflow-y-auto">
             <div className="flex justify-between items-center mb-4">
               <h3 className="text-xl font-bold text-white">
                 {isAddModalOpen ? 'Add Scholarship Program' : 'Edit Scholarship Program'}
@@ -757,7 +757,7 @@ const ScholarshipProgramsView: React.FC = () => {
       {/* Detail Modal */}
       {isDetailModalOpen && selectedScholarship && (
         <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-          <div className="bg-gray-900 border border-white/20 rounded-xl p-6 max-w-3xl w-full max-h-[90vh] overflow-y-auto">
+          <div className="bg-gray-900 border border-white/20 rounded-xl p-6 max-w-3xl w-full max-h-[90dvh] overflow-y-auto">
             <div className="flex justify-between items-center mb-6">
               <h3 className="text-2xl font-bold text-white">{selectedScholarship.name}</h3>
               <button

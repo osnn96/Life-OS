@@ -42,12 +42,12 @@ export const Card = ({ children, className = '', ...props }: CardProps) => (
 );
 
 export const PageHeader = ({ title, action, icon: Icon }: { title: string, action?: React.ReactNode, icon?: React.ComponentType<any> }) => (
-  <div className="flex justify-between items-center mb-6">
-    <h1 className="text-2xl font-bold text-white flex items-center gap-3">
-      {Icon && <Icon size={28} />}
-      {title}
+  <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 mb-6">
+    <h1 className="text-xl sm:text-2xl font-bold text-white flex items-center gap-2 sm:gap-3 min-w-0">
+      {Icon && <Icon size={28} className="shrink-0" />}
+      <span className="truncate">{title}</span>
     </h1>
-    {action}
+    {action && <div className="shrink-0 [&>button]:w-full sm:[&>button]:w-auto">{action}</div>}
   </div>
 );
 
@@ -107,7 +107,7 @@ export const Modal = ({ isOpen, onClose, title, children }: ModalProps) => {
   if (!isOpen) return null;
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-      <div className="bg-surface w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-xl border border-slate-700 shadow-2xl animate-in fade-in zoom-in duration-200">
+      <div className="bg-surface w-full max-w-lg max-h-[90dvh] overflow-y-auto rounded-xl border border-slate-700 shadow-2xl animate-in fade-in zoom-in duration-200">
         <div className="flex justify-between items-center p-4 border-b border-slate-700 sticky top-0 bg-surface z-10">
           <h2 className="text-lg font-bold text-white">{title}</h2>
           <button onClick={onClose} className="text-slate-400 hover:text-white">✕</button>
