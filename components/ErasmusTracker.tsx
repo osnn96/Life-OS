@@ -88,8 +88,8 @@ const ErasmusTracker = () => {
             </div>
 
             <div className="mt-4 pt-3 border-t border-slate-700 flex justify-end gap-2">
-              <button onClick={() => { setEditingItem(item); setIsModalOpen(true); }} className="text-slate-400 hover:text-white text-xs uppercase font-semibold">Edit</button>
-              <button onClick={() => deleteItem(item.id)} className="text-red-400 hover:text-red-300"><Trash2 size={14}/></button>
+              <button onClick={() => { setEditingItem(item); setIsModalOpen(true); }} className="text-slate-300 hover:text-white text-sm px-3 py-2 -my-1 rounded-lg hover:bg-slate-700/50 font-semibold">Edit</button>
+              <button onClick={() => deleteItem(item.id)} className="text-red-400 hover:text-red-300 p-2 -my-1 rounded-lg hover:bg-red-500/10"><Trash2 size={16}/></button>
             </div>
           </Card>
         ))}

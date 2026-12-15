@@ -483,25 +483,25 @@ const MasterTracker = () => {
 
             {/* Actions */}
             <div className="flex flex-row flex-wrap md:flex-col gap-2 justify-start border-t md:border-t-0 md:border-l border-slate-700 pt-4 md:pt-0 md:pl-4 [&>button]:flex-1 md:[&>button]:flex-none">
-              <button onClick={() => { setEditingApp(app); setIsModalOpen(true); }} className="p-2 bg-slate-800 hover:bg-slate-700 rounded text-slate-200">
+              <button onClick={() => { setEditingApp(app); setIsModalOpen(true); }} className="p-2.5 bg-slate-800 hover:bg-slate-700 rounded-lg text-slate-200 text-sm">
                 Edit
               </button>
               <button 
                 onClick={() => toggleDoneStatus(app.id, false)}
-                className="p-2 bg-green-900/20 hover:bg-green-900/40 rounded text-green-400 text-xs"
+                className="p-2.5 bg-green-900/20 hover:bg-green-900/40 rounded-lg text-green-400 text-sm"
                 title="Mark as Done (Accepted)"
               >
                 ✓ Done
               </button>
               <button 
                 onClick={() => toggleDoneStatus(app.id, true)}
-                className="p-2 bg-red-900/20 hover:bg-red-900/40 rounded text-red-400 text-xs"
+                className="p-2.5 bg-red-900/20 hover:bg-red-900/40 rounded-lg text-red-400 text-sm"
                 title="Mark as Rejected"
               >
                 ✗ Rejected
               </button>
-              <button onClick={() => deleteApp(app.id)} className="p-2 bg-red-900/20 hover:bg-red-900/40 rounded text-red-400">
-                <Trash2 size={16} />
+              <button onClick={() => deleteApp(app.id)} className="p-2.5 bg-red-900/20 hover:bg-red-900/40 rounded-lg text-red-400">
+                <Trash2 size={18} />
               </button>
             </div>
           </Card>
@@ -540,18 +540,18 @@ const MasterTracker = () => {
                 </div>
 
                 <div className="flex flex-row flex-wrap md:flex-col gap-2 justify-start border-t md:border-t-0 md:border-l border-slate-700 pt-4 md:pt-0 md:pl-4 [&>button]:flex-1 md:[&>button]:flex-none">
-                  <button onClick={() => { setEditingApp(app); setIsModalOpen(true); }} className="p-2 bg-slate-800 hover:bg-slate-700 rounded text-slate-200 text-xs">
+                  <button onClick={() => { setEditingApp(app); setIsModalOpen(true); }} className="p-2.5 bg-slate-800 hover:bg-slate-700 rounded-lg text-slate-200 text-sm">
                     Edit
                   </button>
                   <button 
                     onClick={() => toggleDoneStatus(app.id, false)}
-                    className="p-2 bg-yellow-900/20 hover:bg-yellow-900/40 rounded text-yellow-400 text-xs"
+                    className="p-2.5 bg-yellow-900/20 hover:bg-yellow-900/40 rounded-lg text-yellow-400 text-sm"
                     title="Move back to Active"
                   >
                     ↺ Active
                   </button>
-                  <button onClick={() => deleteApp(app.id)} className="p-2 bg-red-900/20 hover:bg-red-900/40 rounded text-red-400">
-                    <Trash2 size={14} />
+                  <button onClick={() => deleteApp(app.id)} className="p-2.5 bg-red-900/20 hover:bg-red-900/40 rounded-lg text-red-400">
+                    <Trash2 size={18} />
                   </button>
                 </div>
               </Card>
@@ -591,18 +591,18 @@ const MasterTracker = () => {
                 </div>
 
                 <div className="flex flex-row flex-wrap md:flex-col gap-2 justify-start border-t md:border-t-0 md:border-l border-slate-700 pt-4 md:pt-0 md:pl-4 [&>button]:flex-1 md:[&>button]:flex-none">
-                  <button onClick={() => { setEditingApp(app); setIsModalOpen(true); }} className="p-2 bg-slate-800 hover:bg-slate-700 rounded text-slate-200 text-xs">
+                  <button onClick={() => { setEditingApp(app); setIsModalOpen(true); }} className="p-2.5 bg-slate-800 hover:bg-slate-700 rounded-lg text-slate-200 text-sm">
                     Edit
                   </button>
                   <button 
                     onClick={() => toggleDoneStatus(app.id, false)}
-                    className="p-2 bg-yellow-900/20 hover:bg-yellow-900/40 rounded text-yellow-400 text-xs"
+                    className="p-2.5 bg-yellow-900/20 hover:bg-yellow-900/40 rounded-lg text-yellow-400 text-sm"
                     title="Move back to Active"
                   >
                     ↺ Active
                   </button>
-                  <button onClick={() => deleteApp(app.id)} className="p-2 bg-red-900/20 hover:bg-red-900/40 rounded text-red-400">
-                    <Trash2 size={14} />
+                  <button onClick={() => deleteApp(app.id)} className="p-2.5 bg-red-900/20 hover:bg-red-900/40 rounded-lg text-red-400">
+                    <Trash2 size={18} />
                   </button>
                 </div>
               </Card>
@@ -654,9 +654,9 @@ const MasterTracker = () => {
             <button
               type="button"
               onClick={addFormDocument}
-              className="flex items-center gap-1 text-sm px-3 py-1 bg-blue-600 text-white rounded hover:bg-blue-700"
+              className="flex items-center gap-1.5 text-sm px-3 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
             >
-              <Plus size={14} /> Add Document
+              <Plus size={16} /> Add Document
             </button>
           </div>
           <div className="space-y-2 max-h-60 overflow-y-auto">
@@ -695,7 +695,7 @@ const MasterTracker = () => {
                 <button
                   type="button"
                   onClick={() => removeFormDocument(doc.id)}
-                  className="p-1 text-red-400 hover:bg-red-500/20 rounded"
+                  className="p-2 text-red-400 hover:bg-red-500/20 rounded-lg"
                 >
                   <X size={16} />
                 </button>
@@ -803,7 +803,7 @@ const MasterTracker = () => {
 
                   <button
                     onClick={() => deleteDocument(doc.id)}
-                    className="opacity-100 sm:opacity-0 sm:group-hover:opacity-100 p-1 text-red-400 hover:bg-red-500/20 rounded transition-opacity"
+                    className="opacity-100 sm:opacity-0 sm:group-hover:opacity-100 p-2 text-red-400 hover:bg-red-500/20 rounded-lg transition-opacity"
                   >
                     <Trash2 size={16} />
                   </button>

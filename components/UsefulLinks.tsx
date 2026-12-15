@@ -163,17 +163,19 @@ const UsefulLinks = () => {
                   <div className="flex gap-2">
                     <button 
                       onClick={() => { setEditingLink(link); setIsModalOpen(true); }} 
-                      className="text-slate-400 hover:text-white text-xs"
+                      className="text-slate-400 hover:text-white p-2 -m-1 rounded-lg hover:bg-slate-700/50"
                       title="Edit"
+                      aria-label="Edit link"
                     >
-                      <Edit2 size={14} />
+                      <Edit2 size={18} />
                     </button>
                     <button 
                       onClick={() => deleteLink(link.id)} 
-                      className="text-red-400 hover:text-red-300"
+                      className="text-red-400 hover:text-red-300 p-2 -m-1 rounded-lg hover:bg-red-500/10"
                       title="Delete"
+                      aria-label="Delete link"
                     >
-                      <Trash2 size={14} />
+                      <Trash2 size={18} />
                     </button>
                   </div>
                 </div>

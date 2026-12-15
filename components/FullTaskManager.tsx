@@ -864,22 +864,22 @@ export default function FullTaskManager() {
 
             <div className="flex flex-wrap items-center gap-2">
               {/* Filter tabs */}
-              <div className="flex bg-slate-900 border border-slate-800 rounded-lg p-1 text-xs shrink-0">
+              <div className="flex bg-slate-900 border border-slate-800 rounded-lg p-1 text-[13px] sm:text-xs shrink-0">
                 <button
                   onClick={() => setFilterMode('all')}
-                  className={`px-3 py-1 rounded-md font-medium transition ${filterMode === 'all' ? 'bg-slate-800 text-white shadow-sm' : 'text-slate-400 hover:text-slate-200'}`}
+                  className={`px-3 py-1.5 rounded-md font-medium transition ${filterMode === 'all' ? 'bg-slate-800 text-white shadow-sm' : 'text-slate-400 hover:text-slate-200'}`}
                 >
                   All
                 </button>
                 <button
                   onClick={() => setFilterMode('active')}
-                  className={`px-3 py-1 rounded-md font-medium transition ${filterMode === 'active' ? 'bg-slate-800 text-blue-400 shadow-sm' : 'text-slate-400 hover:text-slate-200'}`}
+                  className={`px-3 py-1.5 rounded-md font-medium transition ${filterMode === 'active' ? 'bg-slate-800 text-blue-400 shadow-sm' : 'text-slate-400 hover:text-slate-200'}`}
                 >
                   Pending
                 </button>
                 <button
                   onClick={() => setFilterMode('completed')}
-                  className={`px-3 py-1 rounded-md font-medium transition ${filterMode === 'completed' ? 'bg-slate-800 text-emerald-400 shadow-sm' : 'text-slate-400 hover:text-slate-200'}`}
+                  className={`px-3 py-1.5 rounded-md font-medium transition ${filterMode === 'completed' ? 'bg-slate-800 text-emerald-400 shadow-sm' : 'text-slate-400 hover:text-slate-200'}`}
                 >
                   Done
                 </button>
@@ -958,7 +958,7 @@ export default function FullTaskManager() {
                       <button
                         onClick={() => moveSection(sIndex, 'up')}
                         disabled={sIndex === 0}
-                        className="p-1 text-slate-500 hover:text-slate-300 disabled:opacity-20 transition"
+                        className="p-2 text-slate-500 hover:text-slate-300 disabled:opacity-20 transition rounded-lg"
                         title="Move Section Up"
                       >
                         <ArrowUp size={14} />
@@ -966,7 +966,7 @@ export default function FullTaskManager() {
                       <button
                         onClick={() => moveSection(sIndex, 'down')}
                         disabled={sIndex === page.sections.length - 1}
-                        className="p-1 text-slate-500 hover:text-slate-300 disabled:opacity-20 transition"
+                        className="p-2 text-slate-500 hover:text-slate-300 disabled:opacity-20 transition rounded-lg"
                         title="Move Section Down"
                       >
                         <ArrowDown size={14} />
@@ -975,19 +975,19 @@ export default function FullTaskManager() {
                       {/* Quick Add Todo */}
                       <button
                         onClick={() => addItem(section.id)}
-                        className="p-1.5 text-slate-400 hover:text-white hover:bg-slate-800 rounded transition ml-1"
+                        className="p-2 text-slate-400 hover:text-white hover:bg-slate-800 rounded-lg transition ml-1"
                         title="Add task to this heading"
                       >
-                        <Plus size={16} />
+                        <Plus size={18} />
                       </button>
 
                       {/* Delete Section */}
                       <button
                         onClick={() => deleteSection(section.id)}
-                        className="p-1.5 text-slate-500 hover:text-red-400 hover:bg-red-500/10 rounded transition"
+                        className="p-2 text-slate-500 hover:text-red-400 hover:bg-red-500/10 rounded-lg transition"
                         title="Delete Heading"
                       >
-                        <Trash2 size={14} />
+                        <Trash2 size={18} />
                       </button>
                     </div>
                   </div>
@@ -1008,12 +1008,12 @@ export default function FullTaskManager() {
                             {/* Checkbox */}
                             <button
                               onClick={() => toggleItemComplete(section.id, item.id)}
-                              className="mt-0.5 text-slate-400 hover:text-blue-400 transition"
+                              className="mt-0.5 -m-1 p-1 text-slate-400 hover:text-blue-400 transition"
                             >
                               {item.isCompleted ? (
-                                <CheckSquare size={18} className="text-emerald-400" />
+                                <CheckSquare size={22} className="text-emerald-400" />
                               ) : (
-                                <Square size={18} className="text-slate-500 group-hover:text-slate-400" />
+                                <Square size={22} className="text-slate-500 group-hover:text-slate-400" />
                               )}
                             </button>
 
@@ -1037,12 +1037,12 @@ export default function FullTaskManager() {
                                   }
                                 }}
                                 placeholder="To-do item... (press Enter for next)"
-                                className={`w-full bg-transparent border-none outline-none text-sm leading-relaxed transition-all ${item.isCompleted ? 'line-through text-slate-500' : 'text-slate-200'}`}
+                                className={`w-full bg-transparent border-none outline-none text-[15px] sm:text-sm leading-relaxed transition-all ${item.isCompleted ? 'line-through text-slate-500' : 'text-slate-200'}`}
                               />
 
                               {/* Badges for recurring, priority, due date */}
                               {(item.dueDate || item.priority || item.isRecurring) && (
-                                <div className="flex flex-wrap items-center gap-1.5 text-[10px] mt-0.5">
+                                <div className="flex flex-wrap items-center gap-1.5 text-[11px] sm:text-[10px] mt-0.5">
                                   {item.isRecurring && (
                                     <span className="uppercase font-bold text-blue-400 bg-blue-500/20 border border-blue-500/40 px-1.5 py-0.5 rounded flex items-center gap-1">
                                       <RefreshCw size={10} />
@@ -1074,19 +1074,19 @@ export default function FullTaskManager() {
                               {/* Edit & Recurrence Settings */}
                               <button
                                 onClick={() => openEditModal(section.id, section.title, item)}
-                                className="p-1 text-slate-400 hover:text-blue-400 hover:bg-blue-500/10 rounded text-xs flex items-center gap-1"
+                                className="p-1.5 text-slate-400 hover:text-blue-400 hover:bg-blue-500/10 rounded-lg text-xs flex items-center gap-1"
                                 title="Edit task details & recurring options"
                               >
-                                <Calendar size={14} />
+                                <Calendar size={18} />
                               </button>
 
                               {/* Delete Item */}
                               <button
                                 onClick={() => deleteItem(section.id, item.id)}
-                                className="p-1 text-slate-500 hover:text-red-400 hover:bg-red-500/10 rounded"
+                                className="p-1.5 text-slate-500 hover:text-red-400 hover:bg-red-500/10 rounded-lg"
                                 title="Delete task"
                               >
-                                <Trash2 size={13} />
+                                <Trash2 size={18} />
                               </button>
                             </div>
                           </div>

@@ -127,7 +127,7 @@ const CalendarWidget = () => {
                       <div className="text-[10px] font-bold text-red-400 uppercase leading-none mb-1 flex items-center gap-1">
                         <AlertCircle size={8} /> Deadline
                       </div>
-                      <div className="text-xs text-red-100 font-medium leading-tight truncate" title={`${m.university} - ${m.program}`}>
+                      <div className="text-[13px] sm:text-xs text-red-100 font-medium leading-tight truncate" title={`${m.university} - ${m.program}`}>
                         {m.university}
                       </div>
                     </div>
@@ -136,7 +136,7 @@ const CalendarWidget = () => {
                   {/* Tasks */}
                   {dayTasks.map(t => (
                     <div key={t.id} className="bg-slate-700/50 border border-slate-600/50 rounded p-1.5 hover:bg-slate-700 transition-colors">
-                      <div className="text-xs text-slate-200 font-medium leading-tight line-clamp-3" title={t.title}>
+                      <div className="text-[13px] sm:text-xs text-slate-200 font-medium leading-tight line-clamp-3" title={t.title}>
                         <span className={`inline-block w-1.5 h-1.5 rounded-full mr-1.5 mb-0.5 ${
                           t.priority === Priority.HIGH ? 'bg-red-400' : 
                           t.priority === Priority.MEDIUM ? 'bg-orange-400' : 'bg-green-400'
@@ -153,7 +153,7 @@ const CalendarWidget = () => {
                       <div className="text-[10px] font-bold text-indigo-400 uppercase leading-none mb-1 flex items-center gap-1">
                         <StickyNote size={8} /> Note
                       </div>
-                      <div className="text-xs text-indigo-100 font-medium leading-tight line-clamp-2 truncate" title={n.title}>
+                      <div className="text-[13px] sm:text-xs text-indigo-100 font-medium leading-tight line-clamp-2 truncate" title={n.title}>
                         {n.title}
                       </div>
                     </div>

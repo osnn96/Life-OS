@@ -437,12 +437,12 @@ const TaskManager = () => {
             <div onClick={() => openEditModal(task)} className="w-full cursor-pointer">
               <div className="flex items-start justify-between">
                 <div className="flex items-start gap-4 flex-1">
-                  <button onClick={(e) => toggleComplete(e, task)} className="mt-1 text-slate-400 hover:text-primary transition-colors">
-                    {task.isCompleted ? <CheckSquare size={24} className="text-green-500" /> : <Square size={24} />}
+                  <button onClick={(e) => toggleComplete(e, task)} className="mt-0.5 -m-1 p-1 text-slate-400 hover:text-primary transition-colors" aria-label="Toggle complete">
+                    {task.isCompleted ? <CheckSquare size={26} className="text-green-500" /> : <Square size={26} />}
                   </button>
                   <div className="flex flex-col gap-1 w-full">
                     <div className="flex justify-between items-start pr-2">
-                       <span className={`font-medium ${task.isCompleted ? 'line-through text-slate-500' : 'text-slate-200'}`}>
+                       <span className={`font-medium text-[15px] sm:text-base break-words ${task.isCompleted ? 'line-through text-slate-500' : 'text-slate-200'}`}>
                         {task.title}
                       </span>
                       {/* Mobile-friendly Actions positioned at top right of content */}
@@ -451,7 +451,7 @@ const TaskManager = () => {
                        </div>
                     </div>
                    
-                    <div className="flex flex-wrap gap-2 text-xs text-slate-400 items-center mt-1">
+                    <div className="flex flex-wrap gap-2 text-[13px] sm:text-xs text-slate-400 items-center mt-1">
                        <div className="hidden md:block">
                           <PriorityBadge priority={task.priority} />
                        </div>
@@ -500,9 +500,9 @@ const TaskManager = () => {
               <div className="md:hidden flex justify-end mt-2 pt-2 border-t border-slate-800">
                  <button 
                   onClick={(e) => deleteTask(e, task.id)}
-                  className="text-xs text-red-400 flex items-center gap-1"
+                  className="text-sm text-red-400 flex items-center gap-1.5 px-3 py-2 -my-1 rounded-lg hover:bg-red-500/10"
                 >
-                  <Trash2 size={12} /> Delete
+                  <Trash2 size={16} /> Delete
                 </button>
               </div>
             </div>
