@@ -59,6 +59,69 @@ export enum NotePriority {
   LOW = 'low',
 }
 
+// Finance
+export enum TransactionType {
+  INCOME = 'INCOME',
+  EXPENSE = 'EXPENSE',
+}
+
+export enum FinanceCategory {
+  // Expenses
+  FOOD = 'Food & Grocery',
+  CLEANING = 'Cleaning & Household',
+  SHOPPING = 'Shopping',
+  RENT = 'Rent',
+  BILLS = 'Bills & Utilities',
+  TRANSPORT = 'Transport',
+  HEALTH = 'Health',
+  ENTERTAINMENT = 'Entertainment',
+  OTHER_EXPENSE = 'Other Expense',
+  // Income
+  SALARY = 'Salary',
+  FREELANCE = 'Freelance',
+  OTHER_INCOME = 'Other Income',
+}
+
+export type RecurrenceInterval = 'weekly' | 'monthly';
+
+export interface FinanceTransaction {
+  id: string;
+  userId: string;
+  type: TransactionType;
+  amount: number;
+  category: FinanceCategory;
+  title: string;
+  date: string; // YYYY-MM-DD
+  notes?: string;
+  recurringId?: string; // Link to the recurring template that generated it
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface RecurringExpense {
+  id: string;
+  userId: string;
+  title: string;
+  amount: number;
+  category: FinanceCategory;
+  interval: RecurrenceInterval;
+  nextDueDate: string; // YYYY-MM-DD
+  lastPaidDate?: string;
+  notes?: string;
+  isActive: boolean;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface FinanceSettings {
+  id: string;
+  userId: string;
+  openingBalance: number;
+  currency: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
 // Interfaces
 
 export interface BaseItem {
@@ -202,4 +265,4 @@ export interface FullTaskPage {
 }
 
 // App View Type
-export type AppView = 'DASHBOARD' | 'TASKS' | 'FULL_TASKS' | 'JOBS' | 'MASTERS' | 'ERASMUS' | 'LINKS' | 'NOTES';
+export type AppView = 'DASHBOARD' | 'TASKS' | 'FULL_TASKS' | 'JOBS' | 'MASTERS' | 'ERASMUS' | 'LINKS' | 'NOTES' | 'FINANCE';

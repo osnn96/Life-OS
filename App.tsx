@@ -10,7 +10,8 @@ import {
   LogOut,
   Link as LinkIcon,
   StickyNote,
-  ListTodo
+  ListTodo,
+  Wallet
 } from 'lucide-react';
 import { AppView, Priority, Task, JobApplication, MasterApplication } from './types';
 import { taskService, jobService, masterService } from './services/db';
@@ -24,6 +25,7 @@ import MasterTracker from './components/MasterTracker';
 import ErasmusTracker from './components/ErasmusTracker';
 import UsefulLinks from './components/UsefulLinks';
 import Notes from './components/Notes';
+import FinanceTracker from './components/FinanceTracker';
 import CalendarWidget from './components/CalendarWidget';
 import Auth from './components/Auth';
 import { Card, PriorityBadge } from './components/Shared';
@@ -126,7 +128,7 @@ const DashboardHome = ({ setView }: { setView: (v: AppView) => void }) => {
       </div>
 
       <h2 className="text-xl font-bold text-white mb-4">Quick Actions</h2>
-      <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
+      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
         <button onClick={() => setView('TASKS')} className="p-4 bg-slate-800 border border-slate-700 rounded-xl text-left hover:border-primary transition-colors group">
           <CheckSquare className="text-blue-500 mb-2 group-hover:scale-110 transition-transform" />
           <span className="font-semibold text-slate-200">Daily Tasks</span>
@@ -146,6 +148,10 @@ const DashboardHome = ({ setView }: { setView: (v: AppView) => void }) => {
         <button onClick={() => setView('ERASMUS')} className="p-4 bg-slate-800 border border-slate-700 rounded-xl text-left hover:border-emerald-500 transition-colors group">
           <Plane className="text-emerald-500 mb-2 group-hover:scale-110 transition-transform" />
           <span className="font-semibold text-slate-200">Erasmus</span>
+        </button>
+        <button onClick={() => setView('FINANCE')} className="p-4 bg-slate-800 border border-slate-700 rounded-xl text-left hover:border-green-500 transition-colors group">
+          <Wallet className="text-green-500 mb-2 group-hover:scale-110 transition-transform" />
+          <span className="font-semibold text-slate-200">Finance</span>
         </button>
       </div>
     </div>
@@ -192,6 +198,7 @@ const App = () => {
           <NavItem view="DASHBOARD" label="Dashboard" icon={LayoutDashboard} />
           <NavItem view="TASKS" label="Tasks" icon={CheckSquare} />
           <NavItem view="FULL_TASKS" label="Full-Task" icon={ListTodo} />
+          <NavItem view="FINANCE" label="Finance" icon={Wallet} />
           <NavItem view="JOBS" label="Job Applications" icon={Briefcase} />
           <NavItem view="MASTERS" label="Master's Apps" icon={GraduationCap} />
           <NavItem view="ERASMUS" label="Erasmus" icon={Plane} />
@@ -238,6 +245,7 @@ const App = () => {
             <NavItem view="DASHBOARD" label="Dashboard" icon={LayoutDashboard} />
             <NavItem view="TASKS" label="Tasks" icon={CheckSquare} />
             <NavItem view="FULL_TASKS" label="Full-Task" icon={ListTodo} />
+            <NavItem view="FINANCE" label="Finance" icon={Wallet} />
             <NavItem view="JOBS" label="Job Applications" icon={Briefcase} />
             <NavItem view="MASTERS" label="Master's Apps" icon={GraduationCap} />
             <NavItem view="ERASMUS" label="Erasmus" icon={Plane} />
@@ -265,6 +273,7 @@ const App = () => {
         {currentView === 'DASHBOARD' && <DashboardHome setView={setCurrentView} />}
         {currentView === 'TASKS' && <TaskManager />}
         {currentView === 'FULL_TASKS' && <FullTaskManager />}
+        {currentView === 'FINANCE' && <FinanceTracker />}
         {currentView === 'JOBS' && <JobTracker />}
         {currentView === 'MASTERS' && <MasterTracker />}
         {currentView === 'ERASMUS' && <ErasmusTracker />}

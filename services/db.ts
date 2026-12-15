@@ -25,6 +25,9 @@ import {
   FullTaskPage,
   FullTaskSection,
   FullTaskItem,
+  FinanceTransaction,
+  RecurringExpense,
+  FinanceSettings,
   Priority, 
   JobStatus, 
   MasterAppType, 
@@ -42,6 +45,9 @@ const COLLECTIONS = {
   LINKS: 'links',
   SCHOLARSHIP_PROGRAMS: 'scholarship_programs',
   NOTES: 'notes',
+  FINANCE_TRANSACTIONS: 'finance_transactions',
+  FINANCE_RECURRING: 'finance_recurring',
+  FINANCE_SETTINGS: 'finance_settings',
 };
 
 // Generic Firestore Service with Real-time Updates and User Isolation
@@ -201,6 +207,9 @@ export const erasmusService = new FirestoreService<ErasmusInternship>(COLLECTION
 export const linkService = new FirestoreService<UsefulLink>(COLLECTIONS.LINKS);
 export const scholarshipService = new FirestoreService<ScholarshipProgram>(COLLECTIONS.SCHOLARSHIP_PROGRAMS);
 export const noteService = new FirestoreService<Note>(COLLECTIONS.NOTES);
+export const financeTransactionService = new FirestoreService<FinanceTransaction>(COLLECTIONS.FINANCE_TRANSACTIONS);
+export const recurringExpenseService = new FirestoreService<RecurringExpense>(COLLECTIONS.FINANCE_RECURRING);
+export const financeSettingsService = new FirestoreService<FinanceSettings>(COLLECTIONS.FINANCE_SETTINGS);
 
 /**
  * Sync completion status from Tasks to Full-Task board

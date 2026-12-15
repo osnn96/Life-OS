@@ -72,6 +72,27 @@ service cloud.firestore {
       allow create: if isSignedIn();
       allow update, delete: if isDocOwner();
     }
+
+    // Finance transactions
+    match /finance_transactions/{transactionId} {
+      allow read: if isDocOwner();
+      allow create: if isSignedIn();
+      allow update, delete: if isDocOwner();
+    }
+
+    // Recurring expense templates
+    match /finance_recurring/{recurringId} {
+      allow read: if isDocOwner();
+      allow create: if isSignedIn();
+      allow update, delete: if isDocOwner();
+    }
+
+    // Finance settings (opening balance, currency)
+    match /finance_settings/{settingsId} {
+      allow read: if isDocOwner();
+      allow create: if isSignedIn();
+      allow update, delete: if isDocOwner();
+    }
     
     // Deny all other access
     match /{document=**} {
